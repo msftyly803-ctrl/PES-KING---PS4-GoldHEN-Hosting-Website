@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a90012">
+<title>PES KING | PS4 GoldHEN Host</title>
+<style>
+:root{color-scheme:dark;--red:#ff172b;--gold:#ffc928;--bg:#080609}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#4a0710 0,#10070b 45%,#050406 100%);color:#fff;font-family:Arial,Tahoma,sans-serif}
+main{width:min(1100px,96%);margin:18px auto 40px}
+.banner{display:block;width:100%;height:auto;border:2px solid #a20b1a;border-radius:14px;box-shadow:0 0 28px #ed102855}
+.panel{margin-top:18px;padding:22px;border:1px solid #b20e20;border-radius:16px;background:linear-gradient(145deg,#19090d,#050505);box-shadow:0 0 22px #e0002633}
+h1{margin:0 0 8px;text-align:center;font-size:clamp(24px,4vw,38px);color:var(--gold)}
+.intro{text-align:center;color:#eee;line-height:1.8;margin:0 0 18px}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}
+button{font:700 19px Arial,Tahoma,sans-serif;color:#fff;background:#090609;border:2px solid var(--red);border-radius:10px;padding:14px 8px;cursor:pointer;box-shadow:0 0 10px #f00a}
+button:hover,button:focus-visible,button.selected{outline:none;border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px #ffc92888}
+.goldhen{display:block;width:min(360px,100%);margin:18px auto 0;background:linear-gradient(#332400,#0b0800);border:2px solid var(--gold);color:var(--gold);font-size:22px;padding:17px}
+#status{min-height:52px;margin:16px 0 0;padding:13px;border-radius:10px;background:#130b0d;border:1px solid #62202a;text-align:center;line-height:1.7;color:#f4e8e8}
+.note{font-size:13px;color:#c9bfc1;text-align:center;line-height:1.8;margin:16px 0 0}
+footer{text-align:center;color:#b9aeb0;font-size:13px;margin-top:18px}
+@media(max-width:560px){main{width:100%;margin:0 auto 24px}.banner{border-radius:0}.panel{margin:12px;padding:15px}.versions{grid-template-columns:repeat(2,1fr)}button{padding:13px 6px}}
+</style>
+</head>
+<body>
+<main>
+  <img class="banner" src="pes-king-banner.png" alt="PES KING PS4 GoldHEN">
+  <section class="panel" aria-labelledby="title">
+    <h1 id="title">👑 PES KING — PS4 HOST</h1>
+    <p class="intro">مرحباً بك في عالم التهكير<br>اختر إصدار نظام جهازك أولاً، ثم تابع إلى GoldHEN.</p>
+    <div class="versions" role="group" aria-label="اختيار إصدار النظام">
+      <button type="button" data-version="9.00">9.00</button>
+      <button type="button" data-version="11.00">11.00</button>
+      <button type="button" data-version="12.00">12.00</button>
+      <button type="button" data-version="13.00">13.00</button>
+      <button type="button" data-version="13.50">13.50</button>
+      <button type="button" data-version="14.00">14.00</button>
+      <button type="button" data-version="14.02">14.02</button>
+    </div>
+    <button class="goldhen" id="goldhen" type="button">👑 GoldHEN</button>
+    <div id="status" role="status" aria-live="polite">لم يتم اختيار إصدار بعد.</div>
+    <p class="note">تنبيه: هذه نسخة واجهة أولية. أزرار الإصدارات تختار الإصدار فقط؛ لم يتم ربط ملفات الاستغلال أو GoldHEN بعد. لا تعتبر ظهور رسالة الاختيار دليلاً على نجاح التفعيل.</p>
+  </section>
+  <footer>PES KING • PS4 Homebrew Host Interface</footer>
+</main>
+<script>
+let selectedVersion = "";
+const statusBox = document.getElementById("status");
+const buttons = [...document.querySelectorAll("[data-version]")];
+buttons.forEach(button => button.addEventListener("click", () => {
+  selectedVersion = button.dataset.version;
+  buttons.forEach(b => b.classList.toggle("selected", b === button));
+  statusBox.textContent = `تم اختيار إصدار النظام ${selectedVersion}. زر GoldHEN غير مربوط بملف تفعيل بعد.`;
+}));
+document.getElementById("goldhen").addEventListener("click", () => {
+  statusBox.textContent = selectedVersion
+    ? `الإصدار المحدد: ${selectedVersion}. لم تتم إضافة استضافة GoldHEN لهذا الإصدار بعد.`
+    : "اختر إصدار نظام PS4 أولاً.";
+});
+</script>
+</body>
+</html>
